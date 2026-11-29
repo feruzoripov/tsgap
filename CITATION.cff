@@ -6,12 +6,15 @@ authors:
     orcid: "https://orcid.org/0009-0001-4303-0512"
   - family-names: "Korchagina"
     given-names: "Kseniia"
+    orcid: "https://orcid.org/0009-0008-0904-6183"
   - family-names: "Bonsu"
     given-names: "Enock Adu"
   - family-names: "Bilgin"
     given-names: "Ali"
+    orcid: "https://orcid.org/0000-0003-4196-4036"
   - family-names: "Aras"
     given-names: "Shravan"
+    orcid: "https://orcid.org/0000-0003-0150-7172"
 title: "TSGap: A Python Library for Composable Time-Series Missingness Simulation"
 version: 0.8.0
 doi: 10.5281/zenodo.21365453
