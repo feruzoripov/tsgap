@@ -252,8 +252,10 @@ MIT
 
 ## AI Usage Disclosure
 
-Generative AI tools, including OpenAI Codex/ChatGPT and Anthropic Claude, have
-been used to assist with code review, test generation, documentation
-organization, and manuscript drafting during development. All AI-assisted code
-and text are reviewed, tested, and validated by the package authors, who retain
-full responsibility for the project.
+Generative AI tools, including OpenAI Codex/ChatGPT (including GPT-5-based
+Codex) and Anthropic Claude, have been used to assist with code review, test
+generation, documentation organization, and manuscript drafting during
+development; exact model versions were not consistently recorded. The authors
+review and edit all AI-assisted output, run the test suite for code changes,
+check documentation and references, and make all design and scientific
+decisions. They retain full responsibility for the project.

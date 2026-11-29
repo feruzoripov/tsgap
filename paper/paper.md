@@ -13,11 +13,13 @@ authors:
     corresponding: true
     affiliation: "1, 2"
   - name: Kseniia Korchagina
+    orcid: 0009-0008-0904-6183
     affiliation: 1
   - name: Ali Bilgin
     orcid: 0000-0003-4196-4036
     affiliation: "2, 3, 4"
   - name: Shravan Aras
+    orcid: 0000-0003-0150-7172
     affiliation: 1
 affiliations:
   - name: Center for Biomedical Informatics and Biostatistics, University of Arizona, United States
@@ -32,7 +34,7 @@ affiliations:
   - name: Radiology and Imaging Sciences, University of Arizona, United States
     index: 4
     ror: 03m2x1q45
-date: 17 November 2026
+date: 29 November 2026
 bibliography: paper.bib
 ---
 
@@ -162,14 +164,15 @@ runs Ruff, reports coverage, and builds the Sphinx documentation.
 
 # Research impact statement
 
-`TSGap` was developed for research evaluating how statistical, machine
-learning, and deep learning imputation methods respond to different
-missingness structures in wearable-derived time series. The repository
-supplies a reproducible synthetic benchmark comparing mean imputation, forward
-filling, and linear interpolation under six selected mechanism-pattern
-conditions, together with scripts for visualizing generated masks. These
-materials demonstrate an end-to-end evaluation workflow rather than claim
-comparative performance on a population or application dataset.
+`TSGap` is being used in an ongoing study of statistical, machine learning,
+and deep learning methods for reconstructing wearable-derived inter-beat
+interval time series. In that workflow, it generates reproducible point and
+block masks for cross-subject imputation experiments at several missingness
+rates. The repository also supplies a synthetic benchmark comparing mean
+imputation, forward filling, and linear interpolation under six selected
+mechanism-pattern conditions, together with scripts for visualizing generated
+masks. These materials demonstrate an end-to-end evaluation workflow rather
+than claim comparative performance on a population or application dataset.
 
 The package's explicit mechanism-pattern separation supports sensitivity
 analyses that would otherwise require researchers to maintain several
@@ -182,12 +185,15 @@ completed pyOpenSci software peer review.
 # AI usage disclosure
 
 As disclosed in the package README, generative AI tools, including OpenAI
-Codex/ChatGPT and Anthropic Claude, assisted with code review, test generation,
-documentation organization, and manuscript drafting during development.
-OpenAI Codex also assisted with this manuscript revision, including comparison
-with version 0.8.0, conversion to the JOSS format, and reference checking.
-AI-assisted code and text were reviewed, tested, and validated by the package
-authors, who retain full responsibility for the project and manuscript.
+Codex/ChatGPT (including GPT-5-based Codex) and Anthropic Claude, assisted with
+code review, test generation, documentation organization, and manuscript
+drafting during development; exact model versions were not consistently
+recorded. OpenAI Codex also assisted with this manuscript revision, including
+comparison with version 0.8.0, conversion to the JOSS format, and reference
+checking. The authors reviewed and edited all AI-assisted output, ran the test
+suite for code changes, checked documentation and references, and made all
+design and scientific decisions. They retain full responsibility for the
+project and manuscript.
 
 # Acknowledgements
 
