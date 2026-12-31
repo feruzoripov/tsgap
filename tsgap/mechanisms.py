@@ -563,8 +563,9 @@ def apply_mnar(
         mask[existing_nans] = False
         return mask
     
-    # Normalize per dimension (vectorized for speed)
-    X_norm = np.zeros_like(X, dtype=float)
+    # Promote before reductions: even finite float16/32 values can overflow
+    # when summing observations or squaring deviations in their input dtype.
+    X = X.astype(np.result_type(X.dtype, np.float64), copy=False)
     
     if X.ndim == 2:
         # Vectorized normalization for 2D

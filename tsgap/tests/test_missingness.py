@@ -202,6 +202,31 @@ class TestMAR:
 
 class TestMNAR:
     """Test MNAR mechanism."""
+
+    @pytest.mark.parametrize("dtype, high", [(np.float16, 1000), (np.float32, 1e20)])
+    @pytest.mark.parametrize("batched", [False, True])
+    def test_low_precision_normalization(self, dtype, high, batched):
+        """Finite inputs should retain the high-value bias without overflow."""
+        X = np.tile([0, high], 129).astype(dtype).reshape(-1, 1)
+        X[:2] = np.nan
+        if batched:
+            X = np.stack([X, X[::-1]])
+
+        # Equally frequent low and high values have z-scores -1 and +1.
+        # At a target rate of 0.5 the logistic offset is zero by symmetry.
+        z = np.where(X == 0, -1.0, 1.0)
+        probs = 1 / (1 + np.exp(-2 * z))
+        draws = np.random.default_rng(42).random(X.shape)
+        expected = (draws > probs) & ~np.isnan(X)
+
+        with np.errstate(over="raise", invalid="raise"):
+            X_missing, mask = simulate_missingness(
+                X, "mnar", 0.5, seed=42, mnar_mode="high", strength=2.0
+            )
+
+        np.testing.assert_array_equal(mask, expected)
+        np.testing.assert_array_equal(X_missing, np.where(expected, X, np.nan))
+        assert X_missing.dtype == X.dtype
     
     def test_approximate_missing_rate(self):
         """MNAR should inject approximately requested missing rate."""
